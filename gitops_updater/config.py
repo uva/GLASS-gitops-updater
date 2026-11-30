@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from ruamel.yaml import YAML
 
-from gitops_updater.hooks.argocd_project_refresh import ArgoCDProjectRefresh
+from gitops_updater.hooks.argocd_application_refresh import ArgoCDPApplicationRefresh
 from gitops_updater.hooks.hook import Hook
 from gitops_updater.providers.bitbucket import BitbucketProvider
 from gitops_updater.providers.github import GitHubProvider
@@ -99,8 +99,8 @@ class ConfigReader:
 
             for row in hooks:
                 if row["name"] == name:
-                    if row["type"] == "argocd-project-refresh":
-                        return ArgoCDProjectRefresh(
+                    if row["type"] == "argocd-application-refresh":
+                        return ArgoCDPApplicationRefresh(
                             row["apiUrl"], row["applicationName"], row["tokenPath"]
                         )
 

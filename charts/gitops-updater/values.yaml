@@ -36,7 +36,7 @@ providers:
 
 hooks:
   - name: argocd-dev-refresh
-    type: argocd-project-refresh
+    type: argocd-application-refresh
     apiUrl: https://argo-cd.my.domain.com/api/v1
     applicationName: my-argoproj-development
     tokenPath: /mnt/secrets/argo-update-token

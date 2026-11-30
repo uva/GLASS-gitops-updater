@@ -12,7 +12,7 @@ data:
       secretPath: {{ .secretPath }}
       handler: {{ .handler }}
       provider: {{ .provider }}
-      hooks: {{ .hooks | default "[]" }}
+      hooks: {{ .hooks | default list | toJson }}
 {{- end }}
     providers:
     {{- range .Values.providers }}
