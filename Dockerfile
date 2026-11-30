@@ -1,4 +1,4 @@
-FROM python:3.11-alpine
+FROM python:3.15-alpine
 
 RUN apk update && apk upgrade
 RUN apk add gcc musl-dev libffi-dev make

@@ -12,6 +12,7 @@ data:
       secretPath: {{ .secretPath }}
       handler: {{ .handler }}
       provider: {{ .provider }}
+      hooks: {{ .hooks | default "[]" }}
 {{- end }}
     providers:
     {{- range .Values.providers }}
@@ -29,5 +30,13 @@ data:
     {{- end }}
       branch: {{ .branch }}
       type: {{ .type }}
+      tokenPath: {{ .tokenPath }}
+{{- end }}
+    hooks:
+    {{- range .Values.hooks }}
+    - name: {{ .name }}
+      type: {{ .type }}
+      apiUrl: {{ .apiUrl }}
+      applicationName: {{ .applicationName }}
       tokenPath: {{ .tokenPath }}
 {{- end }}

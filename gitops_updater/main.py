@@ -39,13 +39,15 @@ def handle():
             os.environ["CONFIG_PATH"], config.provider
         )
 
+        hooks = ConfigReader().find_hooks(os.environ["CONFIG_PATH"], config.hooks)
+
         if config.handler == "template":
             id_ = request.args.get("id")
             if id_ is None:
                 return __json_response(422, {"error": "Missing GET-arguments"})
 
             id_ = int(id_)
-            handler = Template(config, provider)
+            handler = Template(config, provider, hooks)
 
             if version == "delete":
                 response = handler.handle_closed_pr(id_)
@@ -55,13 +57,13 @@ def handle():
                 return __json_response(200, response)
 
         if config.handler == "argocd":
-            handler = ArgoCD(config, provider)
+            handler = ArgoCD(config, provider, hooks)
             response = handler.handle(version)
 
             return __json_response(200, response)
 
         if config.handler == "fusion-archive":
-            handler = FusionArchive(config, provider)
+            handler = FusionArchive(config, provider, hooks)
             response = handler.handle(version)
 
             return __json_response(200, response)

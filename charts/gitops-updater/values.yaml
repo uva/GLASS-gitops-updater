@@ -11,6 +11,7 @@ config:
     secretPath: /mnt/secrets/gitops-updater-secret
     handler: argocd
     provider: my-github-repo
+    hooks: [argocd-dev-refresh]
 
 providers:
   - name: my-github-repo
@@ -32,6 +33,13 @@ providers:
     # For an API token, also set the Atlassian account email.
     # Omit email when using a repository access token (Bearer authentication).
     # email: automation@example.com
+
+hooks:
+  - name: argocd-dev-refresh
+    type: argocd-project-refresh
+    apiUrl: https://argo-cd.my.domain.com/api/v1
+    applicationName: my-argoproj-development
+    tokenPath: /mnt/secrets/argo-update-token
 
 azure:
   keyvaultName: keyvaultName
