@@ -2,6 +2,7 @@ import re
 from dataclasses import dataclass
 
 from gitops_updater.config import ConfigEntry
+from gitops_updater.hooks.hook import Hook
 from gitops_updater.providers.gitprovider import GitFile, GitProvider
 
 
@@ -13,6 +14,7 @@ class FusionArchive:
 
     config: ConfigEntry
     provider: GitProvider
+    hooks: list[Hook]
 
     def handle(self, target_version: str) -> dict:
         file: GitFile
@@ -27,6 +29,9 @@ class FusionArchive:
         updated_content = self._update_version(current_content, target_version)
         message = f"Update {self.config.name} to {target_version}"
         self.provider.update_file(file, message, updated_content)
+
+        for hook in self.hooks:
+            hook.execute()
 
         return {
             "message": "updated successfully",

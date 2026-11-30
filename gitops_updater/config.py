@@ -2,6 +2,8 @@ from dataclasses import dataclass
 
 from ruamel.yaml import YAML
 
+from gitops_updater.hooks.argocd_project_refresh import ArgoCDProjectRefresh
+from gitops_updater.hooks.hook import Hook
 from gitops_updater.providers.bitbucket import BitbucketProvider
 from gitops_updater.providers.github import GitHubProvider
 from gitops_updater.providers.gitlab import GitLabProvider
@@ -14,6 +16,7 @@ class ConfigEntry:
     secret_path: str
     handler: str
     provider: str
+    hooks: list[str]
 
     def valid_secret(self, secret: str) -> bool:
         with open(self.secret_path, "r") as file:
@@ -42,6 +45,7 @@ class ConfigReader:
                         row["secretPath"],
                         row["handler"],
                         row["provider"],
+                        list(row.get("hooks") or []),
                     )
 
         raise Exception(
@@ -76,4 +80,34 @@ class ConfigReader:
 
         raise Exception(
             f"Couldn't read config: The provider with name '{name}' could not be found"
+        )
+
+    def find_hooks(self, filename: str, hooks: list[str]) -> list[Hook]:
+        return [self.find_hook(filename, hook) for hook in hooks]
+
+    def find_hook(self, filename: str, name: str) -> Hook:
+        yaml = YAML()
+        with open(filename, "r") as file:
+            yamlfile = yaml.load(file)
+
+            hooks = yamlfile.get("hooks")
+
+            if not isinstance(hooks, list):
+                raise TypeError(
+                    f"Couldn't read config: 'hooks' must be a list, got {type(hooks).__name__}"
+                )
+
+            for row in hooks:
+                if row["name"] == name:
+                    if row["type"] == "argocd-project-refresh":
+                        return ArgoCDProjectRefresh(
+                            row["apiUrl"], row["applicationName"], row["tokenPath"]
+                        )
+
+                    raise Exception(
+                        f"Couldn't read config: Unable to resolve hook type '{row['type']}'"
+                    )
+
+        raise Exception(
+            f"Couldn't read config: The hook with name '{name}' could not be found"
         )

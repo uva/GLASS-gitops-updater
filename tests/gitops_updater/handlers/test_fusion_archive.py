@@ -19,7 +19,7 @@ class TestFusionArchive(unittest.TestCase):
         mock_config.path = "apps/mosaic-development.yaml"
         mock_config.name = "mosaic-development"
 
-        handler = FusionArchive(config=mock_config, provider=mock_provider)
+        handler = FusionArchive(config=mock_config, provider=mock_provider, hooks=[])
         return handler, mock_provider
 
     YAML_TEMPLATE = """\

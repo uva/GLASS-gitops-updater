@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import jinja2
 
 from gitops_updater.config import ConfigEntry
+from gitops_updater.hooks.hook import Hook
 from gitops_updater.providers.gitprovider import GitFile, GitProvider
 
 
@@ -11,6 +12,7 @@ from gitops_updater.providers.gitprovider import GitFile, GitProvider
 class Template:
     config: ConfigEntry
     provider: GitProvider
+    hooks: list[Hook]
 
     def handle(self, id_: int, version: str) -> dict:
 
@@ -24,6 +26,8 @@ class Template:
         if not target_exists:
             message = f"Create {self.config.name}:{id_} with version {version}"
             self.provider.create_file(target_path, content, message)
+            for hook in self.hooks:
+                hook.execute()
             return {"message": "File created"}
 
         else:
@@ -34,6 +38,8 @@ class Template:
                 return {"message": "Already up-to-date"}
             else:
                 self.provider.update_file(file, message, content)
+                for hook in self.hooks:
+                    hook.execute()
                 return {"message": "Version updated"}
 
     def apply_template(self, content: str, id_: int, version) -> str:

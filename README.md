@@ -118,3 +118,30 @@ spec:
 Please note that the value of `metadata.name` should match the name of the configuration line. When the secret
 matches, the file exists and the name matches, it will retrieve the current version (`1.0.0`) and to a semver-comparison.
 Only when the requested version (`1.0.1`) is higher than the current one, it will perform a commit where it updates the version.
+
+Hooks (since 0.13.0)
+-----
+After the completion of an update, gitops-updater can execute hooks. You can use these hooks to perform additional actions after an update has been completed.
+
+### ArgoCD project refresh
+Create a hook with the type `argocd-project-refresh`. This hook will send an API request to ArgoCD to refresh the specified project. This allows you to replace the webhooks from GitHub or GitLab to ArgoCD.
+
+Create an apiKey for an ArgoCD user and mount it (in the example below to `/mnt/secrets/argo-update-token`).
+
+Next, you can extend the config like this:
+```yaml
+config:
+  - name: example-name
+    path: directory/manifest.yaml
+    secretPath: /mnt/secrets/gitops-updater-secret
+    handler: argocd
+    provider: my-github-repo
+    hooks: [argocd-dev-refresh]
+
+hooks:
+  - name: argocd-dev-refresh
+    type: argocd-project-refresh
+    apiUrl: https://argo-cd.my.domain.com/api/v1
+    applicationName: my-argoproj-development
+    tokenPath: /mnt/secrets/argo-update-token
+```

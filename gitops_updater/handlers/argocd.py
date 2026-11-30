@@ -5,6 +5,7 @@ from ruamel.yaml import YAML
 from ruamel.yaml.compat import StringIO
 
 from gitops_updater.config import ConfigEntry
+from gitops_updater.hooks.hook import Hook
 from gitops_updater.providers.gitprovider import GitFile, GitProvider
 
 
@@ -12,6 +13,7 @@ from gitops_updater.providers.gitprovider import GitFile, GitProvider
 class ArgoCD:
     config: ConfigEntry
     provider: GitProvider
+    hooks: list[Hook]
 
     def handle(self, version: str) -> dict:
 
@@ -28,6 +30,9 @@ class ArgoCD:
         updated_content = yaml_file.update(version)
         message = f"Update {self.config.name} to {target_version}"
         self.provider.update_file(file, message, updated_content)
+
+        for hook in self.hooks:
+            hook.execute()
 
         return {
             "message": "updated successfully",
