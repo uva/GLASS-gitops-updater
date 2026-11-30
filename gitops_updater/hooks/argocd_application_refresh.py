@@ -1,11 +1,15 @@
+import logging
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
 from gitops_updater.hooks.hook import Hook
 
+logger = logging.getLogger("gunicorn.error")
+
 
 @dataclass
-class ArgoCDProjectRefresh(Hook):
+class ArgoCDPApplicationRefresh(Hook):
     def __init__(self, apiUrl, application_name, token_path):
         self.apiUrl = apiUrl
         self.application_name = application_name
@@ -27,8 +31,17 @@ class ArgoCDProjectRefresh(Hook):
 
         try:
             with urllib.request.urlopen(req, timeout=10):
-                pass
+                logger.info("ArgoCD application '%s' refreshed", self.application_name)
         except urllib.error.HTTPError as e:
-            print(f"HTTP-error {e.code}: {e.read().decode('utf-8')}")
+            logger.error(
+                "ArgoCD refresh of '%s' failed with HTTP-error %s: %s",
+                self.application_name,
+                e.code,
+                e.read().decode("utf-8"),
+            )
         except urllib.error.URLError as e:
-            print(f"Connection error: {e.reason}")
+            logger.error(
+                "ArgoCD refresh of '%s' failed with connection error: %s",
+                self.application_name,
+                e.reason,
+            )

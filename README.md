@@ -123,8 +123,8 @@ Hooks (since 0.13.0)
 -----
 After the completion of an update, gitops-updater can execute hooks. You can use these hooks to perform additional actions after an update has been completed.
 
-### ArgoCD project refresh
-Create a hook with the type `argocd-project-refresh`. This hook will send an API request to ArgoCD to refresh the specified project. This allows you to replace the webhooks from GitHub or GitLab to ArgoCD.
+### ArgoCD application refresh
+Create a hook with the type `argocd-application-refresh`. This hook will send an API request to ArgoCD to refresh the specified application. This allows you to replace the webhooks from GitHub or GitLab to ArgoCD.
 
 Create an apiKey for an ArgoCD user and mount it (in the example below to `/mnt/secrets/argo-update-token`).
 
@@ -140,7 +140,7 @@ config:
 
 hooks:
   - name: argocd-dev-refresh
-    type: argocd-project-refresh
+    type: argocd-application-refresh
     apiUrl: https://argo-cd.my.domain.com/api/v1
     applicationName: my-argoproj-development
     tokenPath: /mnt/secrets/argo-update-token
