@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "d3e1699043febc67c018bbbd51a55c02d0e4dde7072ee0f7e4053266d44f6d86"
+            "sha256": "677a6638551cea18b196422d0585b2745ffa3f039251f1468f10fe1a36e59e45"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -649,12 +649,12 @@
         },
         "python-gitlab": {
             "hashes": [
-                "sha256:34fee7e5576cf01982c4bfa98f94d50e24733edb66beba3cb8ef286287723019",
-                "sha256:d1602164fb58ab280ceef460faf015cec6e7d83bb2d9cbae44ba448adb5568ef"
+                "sha256:836872e0ec9aabb084420698fc37a122e76a0b9db27b086f12ddb921aa9099fa",
+                "sha256:8ab69bcdaae17adb04cb3b9574e5ec6a527ede379d84e1c4794cf3374caeddc6"
             ],
             "index": "pypi",
-            "markers": "python_full_version >= '3.10.0'",
-            "version": "==8.6.0"
+            "markers": "python_full_version >= '3.11.0'",
+            "version": "==9.0.0"
         },
         "requests": {
             "hashes": [
@@ -669,7 +669,7 @@
                 "sha256:7681a0a3d047012b5bdc0ee37d7f8f07ebe76ab08caeccfc3921ce23c88d5bc6",
                 "sha256:cccfdd665f0a24fcf4726e690f65639d272bb0637b9b92dfd91a5568ccf6bd06"
             ],
-            "markers": "python_version >= '2.7' and python_version != '3.0' and python_version != '3.1' and python_version != '3.2' and python_version != '3.3'",
+            "markers": "python_version >= '2.7' and python_version not in '3.0, 3.1, 3.2, 3.3'",
             "version": "==1.0.0"
         },
         "ruamel.yaml": {
