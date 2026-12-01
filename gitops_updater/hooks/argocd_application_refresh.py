@@ -9,9 +9,9 @@ logger = logging.getLogger("gunicorn.error")
 
 
 @dataclass
-class ArgoCDPApplicationRefresh(Hook):
-    def __init__(self, apiUrl, application_name, token_path):
-        self.apiUrl = apiUrl
+class ArgoCDApplicationRefresh(Hook):
+    def __init__(self, api_url, application_name, token_path):
+        self.apiUrl = api_url
         self.application_name = application_name
         self.token_path = token_path
 
