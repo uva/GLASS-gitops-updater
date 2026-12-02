@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   gitops-updater:
   - apiVersion: v2
+    appVersion: 0.15.0
+    created: "2026-12-02T17:28:52.29025248Z"
+    description: A webserver that updates version in yaml files within a git repository
+    digest: a88aaf481a5d9551d4d2a551f5e7970bd62fd7d79f5b375cffe191694a5343cc
+    name: gitops-updater
+    type: application
+    urls:
+    - https://github.com/uva/GLASS-gitops-updater/releases/download/gitops-updater-0.15.0/gitops-updater-0.15.0.tgz
+    version: 0.15.0
+  - apiVersion: v2
     appVersion: 0.14.1
     created: "2026-12-01T06:58:51.363781646Z"
     description: A webserver that updates version in yaml files within a git repository
@@ -891,4 +901,4 @@ entries:
     urls:
     - https://github.com/uva/GLASS-gitops-updater/releases/download/gitops-updater-0.2.0/gitops-updater-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-01T06:58:51.364339735Z"
+generated: "2026-12-02T17:28:52.290922613Z"
