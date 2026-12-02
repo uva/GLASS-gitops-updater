@@ -6,6 +6,7 @@ from flask import Flask, json, request
 
 from gitops_updater.config import ConfigReader
 from gitops_updater.handlers.argocd import ArgoCD
+from gitops_updater.handlers.argocd_directory import ArgoCDDirectory
 from gitops_updater.handlers.fusion_archive import FusionArchive
 from gitops_updater.handlers.template import Template
 
@@ -59,6 +60,18 @@ def handle():
         if config.handler == "argocd":
             handler = ArgoCD(config, provider, hooks)
             response = handler.handle(version)
+
+            return __json_response(200, response)
+
+        if config.handler == "argocd-directory":
+            application = request.args.get("application")
+            if application is None:
+                return __json_response(
+                    422, {"error": "Missing 'application' GET-argument"}
+                )
+
+            handler = ArgoCDDirectory(config, provider, hooks)
+            response = handler.handle(application, version)
 
             return __json_response(200, response)
 

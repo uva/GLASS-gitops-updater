@@ -145,3 +145,24 @@ hooks:
     applicationName: my-argoproj-development
     tokenPath: /mnt/secrets/argo-update-token
 ```
+
+### ArgoCD directory handler (since 0.15.0)
+You can prevent a lot of similar configurations using the same pattern by using the `argocd-directory` handler. This handler will allow you to provide the application dynamically using a GET-parameter.
+
+Example:
+```yaml
+config:
+  - name: example-name
+    path: directory
+    secretPath: /mnt/secrets/gitops-updater-secret
+    handler: argocd-directory
+    provider: my-gitlab-repo
+    hooks: []
+```
+
+If you call the gitops-updater like this:
+```sh
+curl -s https://your-domain.com/gitops-updater?name=example-name&application=my-app&version=1.0.1&secret=very-secret
+```
+
+It will update the ArgoCD application named `my-app` in `directory/my-app.yaml`. 
