@@ -409,11 +409,11 @@
         },
         "idna": {
             "hashes": [
-                "sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44",
-                "sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+                "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb",
+                "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
             ],
-            "markers": "python_version >= '3.9'",
-            "version": "==3.20"
+            "markers": "python_version >= '3.10'",
+            "version": "==3.21"
         },
         "itsdangerous": {
             "hashes": [
@@ -649,12 +649,12 @@
         },
         "python-gitlab": {
             "hashes": [
-                "sha256:836872e0ec9aabb084420698fc37a122e76a0b9db27b086f12ddb921aa9099fa",
-                "sha256:8ab69bcdaae17adb04cb3b9574e5ec6a527ede379d84e1c4794cf3374caeddc6"
+                "sha256:175cd7f2f2eb65fa40e2a1f8bf2d72a8bd262b0c384242ad9971eb2d114e0daf",
+                "sha256:e494d3b727cf6ca4a398e65b7122b867c769bbd2d0a2ae5dcbe3331511c58c82"
             ],
             "index": "pypi",
             "markers": "python_full_version >= '3.11.0'",
-            "version": "==9.0.0"
+            "version": "==9.0.1"
         },
         "requests": {
             "hashes": [
@@ -688,14 +688,6 @@
             "index": "pypi",
             "markers": "python_version >= '3.10'",
             "version": "==3.2.0"
-        },
-        "typing-extensions": {
-            "hashes": [
-                "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
-                "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
-            ],
-            "markers": "python_version >= '3.9'",
-            "version": "==4.16.0"
         },
         "urllib3": {
             "hashes": [
